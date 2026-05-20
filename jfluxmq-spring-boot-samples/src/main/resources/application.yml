@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: jfluxmq-sample
+
+  # Redisson 通过 redisson-spring-boot-starter 读取此配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # password: secret
+      # database: 0
+
+jfluxmq:
+  enabled: true
+  key-prefix: "jfluxmq:"          # Redis key 命名空间前缀，多业务共享 Redis 时用于隔离
+  dlq-suffix: ".dlq"              # 死信 Stream 后缀，死信 key = {prefix}{topic}{suffix}
+
+  # ---------- Redis Streams Consumer Group 配置 ----------
+  group-name: "jfluxmq"           # Consumer Group 名称，同 Group 内多 Consumer 竞争消费
+  consumer-name-prefix: "jfluxmq" # Consumer 名称前缀，完整名 = {prefix}-{hostname}-{index}
+                                   # 跨实例唯一，同实例重启后 index 不变，便于 PEL 自动恢复
+
+  # ---------- PEL（Pending Entry List）重处理配置 ----------
+  pel-claim-timeout-ms: 60000     # XAUTOCLAIM 超时阈值（毫秒），超时未 ACK 的消息将被认领重处理
+  pel-claim-batch-size: 100       # XAUTOCLAIM 每批处理数量
+  pel-reprocess-interval-ms: 30000 # PEL 重处理任务触发间隔（毫秒）
+
+  # ---------- Stream 容量控制 ----------
+  stream-max-len: 100000          # Stream 最大长度（近似裁剪 MAXLEN ~），0 表示不限制
+
+  # ---------- 消费端轮询配置 ----------
+  idle-poll-interval-ms: 50       # 三个优先级 Stream 均无新消息时的轮询间隔（毫秒）
+                                   # 值越小延迟越低，CPU 消耗略高；值越大反之
+
+  # ---------- 优雅关闭 ----------
+  shutdown-timeout-seconds: 30    # 优雅关闭等待时长（秒）
+
+logging:
+  level:
+    io.github.jfluxmq: DEBUG

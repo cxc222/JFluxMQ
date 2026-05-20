@@ -1,0 +1,2 @@
+# JFluxMqTestAutoConfiguration is loaded explicitly via @JFluxMqTest (@Import),
+# NOT auto-loaded here, so only tests that opt-in receive the mock template.

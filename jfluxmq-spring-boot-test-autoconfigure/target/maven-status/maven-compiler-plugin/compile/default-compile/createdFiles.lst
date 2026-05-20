@@ -1,0 +1,3 @@
+io/github/rdqueue/test/mock/MockRdQueueTemplate.class
+io/github/rdqueue/test/autoconfigure/RdQueueTestAutoConfiguration.class
+io/github/rdqueue/test/RdQueueTest.class
