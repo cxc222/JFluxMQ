@@ -33,7 +33,7 @@ import org.springframework.context.annotation.Configuration;
  * 且 Spring 上下文存在 {@link Tracer} + {@link Propagator} bean 时，自动注册
  * {@link MicrometerJFluxMqTracer}，否则使用无追踪的 NOOP 实现。
  */
-@AutoConfiguration
+@AutoConfiguration(afterName = "org.redisson.spring.starter.RedissonAutoConfigurationV2")
 @ConditionalOnClass(RedissonClient.class)
 @ConditionalOnBean(RedissonClient.class)
 @ConditionalOnProperty(prefix = "jfluxmq", name = "enabled", havingValue = "true", matchIfMissing = true)
